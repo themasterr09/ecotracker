@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calcula y reduce tu huella de carbono con EcoTracker - Una herramienta interactiva para un futuro sostenible">
+    <title>EcoTracker - Tu Huella de Carbono Personal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    🌍 EcoTracker
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#calculadora">Calculadora</a></li>
+                    <li><a href="#consejos">Consejos</a></li>
+                    <li><a href="#impacto">Impacto</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Conoce Tu Huella de Carbono</h1>
+                <p>Toma el control de tu impacto ambiental y construye un futuro más sostenible</p>
+            </div>
+        </section>
+
+        <section id="calculadora" class="container">
+            <div class="calculator-section">
+                <h2>🧮 Calculadora de Huella de Carbono</h2>
+                <form id="carbonForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="transport">🚗 Transporte diario (km)</label>
+                            <input type="number" id="transport" min="0" step="0.1" required placeholder="Ej: 20">
+                        </div>
+                        <div class="form-group">
+                            <label for="transportType">Tipo de transporte</label>
+                            <select id="transportType" required>
+                                <option value="1.2">Auto (gasolina)</option>
+                                <option value="0.8">Auto (híbrido)</option>
+                                <option value="0.3">Transporte público</option>
+                                <option value="0.05">Bicicleta/Caminata</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="electricity">⚡ Electricidad (kWh/mes)</label>
+                            <input type="number" id="electricity" min="0" required placeholder="Ej: 300">
+                        </div>
+                        <div class="form-group">
+                            <label for="diet">🍽️ Tipo de dieta</label>
+                            <select id="diet" required>
+                                <option value="3.3">Carnívora</option>
+                                <option value="2.5">Mixta</option>
+                                <option value="1.7">Vegetariana</option>
+                                <option value="1.5">Vegana</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="waste">🗑️ Residuos (kg/semana)</label>
+                            <input type="number" id="waste" min="0" required placeholder="Ej: 10">
+                        </div>
+                        <div class="form-group">
+                            <label for="flights">✈️ Vuelos al año</label>
+                            <input type="number" id="flights" min="0" required placeholder="Ej: 2">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Calcular Mi Huella</button>
+                </form>
+
+                <div id="results" class="results">
+                    <div class="result-card">
+                        <h3>Tu Huella de Carbono Anual</h3>
+                        <div class="result-value" id="totalCarbon">0 ton CO₂</div>
+                        <p>Promedio mundial: 4 toneladas por persona</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar">0%</div>
+                        </div>
+                        <p id="verdict"></p>
+                    </div>
+                    <div class="result-card">
+                        <h3>📊 Desglose por Categoría</h3>
+                        <div id="breakdown"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="consejos" class="tips-section">
+            <div class="container">
+                <h2 style="text-align: center; color: var(--dark); font-size: 2.5rem; margin-bottom: 1rem;">💡 Consejos para Reducir Tu Huella</h2>
+                <p style="text-align: center; color: var(--secondary); font-size: 1.2rem; margin-bottom: 3rem;">Pequeños cambios, gran impacto</p>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>🚴 Movilidad Sostenible</h3>
+                        <p>Usa bicicleta, transporte público o comparte vehículo. Reduce hasta 2 toneladas de CO₂ al año.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>🌱 Alimentación Consciente</h3>
+                        <p>Reduce el consumo de carne y opta por productos locales y de temporada. Ahorra hasta 0.8 toneladas de CO₂.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>💡 Energía Eficiente</h3>
+                        <p>Usa electrodomésticos eficientes y apaga dispositivos en standby. Reduce 0.5 toneladas de CO₂ anuales.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>♻️ Reduce y Recicla</h3>
+                        <p>Practica las 3R: Reducir, Reutilizar, Reciclar. Evita plásticos de un solo uso.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>🌊 Ahorra Agua</h3>
+                        <p>Duchas cortas y repara fugas. El tratamiento de agua también genera CO₂.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>🛍️ Consumo Responsable</h3>
+                        <p>Compra solo lo necesario y elige productos duraderos con menor impacto ambiental.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impacto" class="impact-section">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">🌍 Nuestro Impacto Colectivo</h2>
+                <p style="font-size: 1.2rem; opacity: 0.9;">Datos actualizados de nuestra comunidad</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalUsers">1,247</div>
+                        <p>Usuarios Activos</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="co2Saved">342</div>
+                        <p>Toneladas CO₂ Reducidas</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="treesEquiv">15,890</div>
+                        <p>Árboles Equivalentes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EcoTracker</h3>
+                    <p>Comprometidos con un futuro sostenible para todos. Juntos podemos hacer la diferencia.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#calculadora">Calculadora</a></li>
+                        <li><a href="#consejos">Consejos</a></li>
+                        <li><a href="#impacto">Impacto</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Guías de Sostenibilidad</a></li>
+                        <li><a href="#">Calculadora API</a></li>
+                        <li><a href="#">Comunidad</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📧 info@ecotracker.com</p>
+                    <p>🌐 www.ecotracker.com</p>
+                    <p>📱 +593 97 876 2019</p>
+                    <p>Ronald Oña, Steven Pozo y Mario Castro</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 EcoTracker. Todos los derechos reservados. | Diseñado para un planeta más verde 🌱</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
